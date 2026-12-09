@@ -66,6 +66,25 @@ ordenador:
     CL: { form: computador, register: standard }
     PE: { form: computadora, register: standard }
 ```
+### `rules.yml`
+Ban, prefer, and soft-ban constraints for each region, consumed by the Auditor agent. 
+RA, Quality Score, and Soft-ban Violation metrics (Tables 3–4) are computed from this file.
+
+### `lexicon_combined.json`
+Full regional dialect lexicon (350+ lemmas, 658 AR entries). 
+Used by the Retriever agent (CoA-R / CoA-H) for dialectal example retrieval.
+
+### `lexicon_combined_cleaned.json`
+Cleaned version with 3 erroneous AR entries removed (lemma `a`, forms `['a','as']`; AR 658 → 655). 
+Reported in Appendix C.1 of the paper.
+
+### `multiturn_sessions.jsonl`
+250 GPT-4o-generated multi-turn dialogue sessions (50 per region), 
+each containing a system prompt and 5 user–assistant turn pairs.
+
+### `multiturn_outputs.jsonl`
+Model outputs for all 250 sessions across the four system variants (B1, CoA-S, CoA-R, CoA-H). 
+Used to reproduce Table 6 (Session Target Share Mean).
 
 ## Pipeline Overview
 
