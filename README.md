@@ -13,20 +13,28 @@ This repository contains the lexical resources, preference rules, and evaluation
 ```
 coa-spanish-regional/
 ├── data/
-│   └── prefer_map.yaml          # Regional preference map (350+ entries)
+│   ├── prefer_map.yaml                # Regional preference map (350+ entries)
+│   ├── rules.yml                      # Ban / prefer / soft-ban rules per region
+│   ├── lexicon_combined.json          # Regional dialect lexicon (original, 658 AR entries)
+│   ├── lexicon_combined_cleaned.json  # Cleaned lexicon (3 erroneous AR entries removed; 655 AR entries)
+│   ├── multiturn_sessions.jsonl       # 250 multi-turn dialogue sessions (50 per region)
+│   └── multiturn_outputs.jsonl        # Model outputs for all sessions and systems
 ├── scripts/
-│   ├── coa_agents.py            # CoA agent implementations (Planner, Retriever, Generator, Auditor)
-│   ├── dialect_runtime.py       # Rules loading, auditor scoring, hard constraints
-│   ├── tag_lexicon.py           # Lexicon loading, indexing, and text matching
-│   ├── quality_heuristics.py    # Quality scoring heuristics
-│   ├── run_coa.py               # Main CoA pipeline execution (single-utterance)
-│   ├── run_baseline_b1.py       # Baseline (B1) evaluation
-│   └── my_llm_client.py         # LLM API wrapper
+│   ├── coa_agents.py                  # CoA agent implementations (Planner, Retriever, Generator, Auditor)
+│   ├── dialect_runtime.py             # Rules loading, auditor scoring, hard constraints
+│   ├── tag_lexicon.py                 # Lexicon loading, indexing, and text matching
+│   ├── quality_heuristics.py          # Quality scoring heuristics
+│   ├── run_coa.py                     # Main CoA pipeline execution (single-utterance)
+│   ├── run_baseline_b1.py             # Baseline (B1) evaluation
+│   ├── my_llm_client.py              # LLM API wrapper
+│   ├── make_multiturn_sessions_gpt.py # Multi-turn session generation
+│   └── score_multiturn_consistency.py # Session Target Share scoring
 ├── evaluation/
-│   ├── run_multiturn_eval.py    # Multi-turn dialogue evaluation
-│   ├── flatten_multiturn.py     # Convert nested output format to flat JSONL
-│   └── eval_multiturn_consistency.py  # Session Target Share Mean computation
-├── LICENSE                       # CC BY 4.0
+│   ├── run_multiturn_eval.py          # Multi-turn dialogue evaluation
+│   ├── flatten_multiturn.py           # Convert nested output format to flat JSONL
+│   ├── eval_multiturn_consistency.py  # Session Target Share Mean computation
+│   └── score_multiturn_consistency.py # Scoring script (see Table 6 reproduction command)
+├── LICENSE                             # CC BY 4.0
 └── README.md
 ```
 
